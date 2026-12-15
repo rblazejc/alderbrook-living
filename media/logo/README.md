@@ -14,3 +14,6 @@ Use lowercase names, without spaces or Polish characters, for example:
 - alderbrook-symbol-temp.png
 
 These files are temporary brand materials for review. They are not yet automatically used on the website.
+ostateczne pogladowe logo to 
+331 logo wlasciwe
+330 pasek lewy gorny 
