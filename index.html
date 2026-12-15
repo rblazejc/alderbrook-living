@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alderbrook Living by Core Vectus — Architektura Ogrodowa & Rejestr Autentyczności</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --green-deep: #13221B;
+      --green-forest: #1E3329;
+      --green-moss: #2E4A3B;
+      --green-sage: #587262;
+      --beige-light: #F6F2EA;
+      --beige-warm: #EAE1D2;
+      --beige-sand: #D9CCB8;
+      --brown-oak: #4A3728;
+      --brown-dark: #2B1F16;
+      --brass-base: #B5945B;
+      --brass-light: #DFC38C;
+      --brass-dark: #6E5429;
+      --brass-patina: #3A3928;
+      --text-main: #231F1C;
+      --text-muted: #5C5349;
+      --white: #FFFFFF;
+      --status-ok: #2D6A4F;
+      --status-warn: #B45309;
+      --status-err: #991B1B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--beige-light);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .serif { font-family: 'Cormorant Garamond', serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* TABLICZKA Z PATYNOWANEGO MOSIĄDZU */
+    .patina-brass-plate {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(223, 195, 140, 0.34), transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(44, 48, 32, 0.45), transparent 52%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 4px),
+        linear-gradient(135deg, #7A6136 0%, #B39359 24%, #6D552C 52%, #9B7D48 76%, #4D3D22 100%);
+      border: 1.5px solid #D8BC84;
+      box-shadow:
+        inset 0 1px 1px rgba(255,245,220,0.45),
+        inset 0 -2px 5px rgba(24,18,10,0.65),
+        0 10px 26px rgba(15, 24, 19, 0.35);
+      border-radius: 4px;
+      color: #1E170E;
+      user-select: none;
+    }
+
+    .patina-brass-plate::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(35, 25, 12, 0.35);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    .rivet {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #E7CE9B, #5E4721 75%, #2A1E0D);
+      box-shadow: 0 1px 1px rgba(255,255,255,0.35), inset 0 1px 1px rgba(0,0,0,0.5);
+    }
+    .rivet.tl { top: 6px; left: 6px; }
+    .rivet.tr { top: 6px; right: 6px; }
+    .rivet.bl { bottom: 6px; left: 6px; }
+    .rivet.br { bottom: 6px; right: 6px; }
+
+    /* NAWIGACJA */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(19, 34, 27, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(181, 148, 91, 0.32);
+      padding: 0.7rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-plaque { padding: 0.42rem 1.35rem; cursor: pointer; text-decoration: none; }
+    .nav-plaque-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
+      color: #1D150B;
+      text-shadow: 0 1px 0 rgba(255, 238, 198, 0.45);
+      line-height: 1.1;
+    }
+    .nav-plaque-sub {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #241A0E;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .nav-plaque-sub span.line { width: 14px; height: 1px; background: #241A0E; opacity: 0.7; }
+
+    nav { display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap; }
+    nav a, nav button.nav-tab {
+      background: none;
+      border: none;
+      color: var(--beige-warm);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 0.35rem 0;
+      position: relative;
+      transition: color 0.25s;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    nav a:hover, nav button.nav-tab:hover, nav a.active, nav button.nav-tab.active {
+      color: var(--brass-light);
+    }
+
+    .nav-registry-btn {
+      background: linear-gradient(135deg, rgba(181,148,91,0.22), rgba(110,84,41,0.35)) !important;
+      border: 1px solid var(--brass-base) !important;
+      padding: 0.45rem 0.95rem !important;
+      border-radius: 4px;
+      color: var(--brass-light) !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .nav-registry-btn.active {
+      background: var(--brass-base) !important;
+      color: var(--green-deep) !important;
+      font-weight: 600;
+    }
+
+    /* PRZEŁĄCZNIK WIDOKÓW */
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      padding: 6.8rem 6% 4rem;
+      background: linear-gradient(160deg, var(--green-deep) 0%, var(--green-forest) 58%, #28362B 100%);
+      color: var(--beige-light);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid rgba(223, 195, 140, 0.35);
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 999px;
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+      margin-bottom: 1.3rem;
+    }
+
+    .hero-plaque-showcase {
+      padding: 1.35rem 2.4rem;
+      margin-bottom: 1.8rem;
+      max-width: 440px;
+      width: 100%;
+    }
+    .hero-plaque-showcase svg { width: 100%; height: auto; filter: drop-shadow(0 1px 0 rgba(255,244,214,0.42)); }
+
+    .hero h1 { font-size: clamp(2.3rem, 3.8vw, 3.5rem); line-height: 1.12; font-weight: 600; margin-bottom: 1.1rem; color: var(--beige-light); }
+    .hero p { color: var(--beige-sand); font-size: 1.04rem; max-width: 540px; margin-bottom: 2rem; font-weight: 300; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brass-light), var(--brass-base));
+      color: var(--green-deep);
+      border: none;
+      padding: 0.85rem 1.7rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(181,148,91,0.3); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--beige-light);
+      border: 1px solid rgba(234, 225, 210, 0.4);
+      padding: 0.85rem 1.6rem;
+      border-radius: 4px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--brass-light); color: var(--brass-light); }
+
+    /* GŁÓWNY OBRAZEK ROTUJĄCY CO 2 MINUTY */
+    .hero-gallery-frame {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(223, 195, 140, 0.35);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      background: var(--brown-dark);
+      aspect-ratio: 4 / 3;
+    }
+    .hero-gallery-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.85s ease-in-out, transform 8s ease-out;
+    }
+    .hero-gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(19, 34, 27, 0.94) 0%, rgba(19, 34, 27, 0.18) 55%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+    }
+    .gallery-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .gallery-cat { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--brass-light); font-weight: 600; }
+    .gallery-title { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; color: var(--white); font-weight: 600; }
+    .gallery-file { font-size: 0.72rem; color: var(--beige-sand); opacity: 0.85; margin-top: 2px; }
+    .gallery-controls { display: flex; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      background: rgba(19, 34, 27, 0.88);
+      border: 1px solid rgba(223, 195, 140, 0.35);
+      padding: 0.3rem 0.65rem;
+      border-radius: 4px;
+      font-size: 0.74rem;
+      color: var(--beige-warm);
+    }
+    .gallery-nav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 4px;
+      border: 1px solid rgba(223, 195, 140, 0.45);
+      background: rgba(19, 34, 27, 0.88);
+      color: var(--brass-light);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    .gallery-nav-btn:hover { background: var(--brass-base); color: var(--green-deep); }
+
+    /* SEKCJE */
+    section.content-section { padding: 5.5rem 6%; }
+    .section-header { max-width: 720px; margin-bottom: 3rem; }
+    .section-eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--green-moss);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .section-header h2 { font-size: clamp(2rem, 3.2vw, 2.85rem); color: var(--brown-dark); line-height: 1.15; margin-bottom: 0.85rem; }
+    .section-header p { color: var(--text-muted); font-size: 1.02rem; }
+
+    /* O NAS */
+    #o-nas { background-color: var(--beige-warm); border-top: 1px solid var(--beige-sand); border-bottom: 1px solid var(--beige-sand); }
+    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: start; }
+    .pillars-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 1.8rem; }
+    .pillar-card {
+      background: var(--beige-light);
+      border: 1px solid var(--beige-sand);
+      border-left: 3px solid var(--green-moss);
+      padding: 1.25rem;
+      border-radius: 6px;
+    }
+    .pillar-card h4 { font-size: 1.25rem; color: var(--brown-dark); margin-bottom: 0.35rem; }
+    .pillar-card p { font-size: 0.9rem; color: var(--text-muted); }
+
+    .craft-spec-box {
+      background: var(--green-deep);
+      color: var(--beige-light);
+      padding: 2rem;
+      border-radius: 8px;
+      border: 1px solid rgba(181,148,91,0.35);
+    }
+    .craft-spec-box h3 { font-size: 1.65rem; color: var(--brass-light); margin-bottom: 1rem; }
+    .spec-item { padding: 0.95rem 0; border-bottom: 1px solid rgba(234, 225, 210, 0.14); }
+    .spec-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .spec-item strong { display: block; color: var(--beige-light); font-size: 0.95rem; margin-bottom: 0.25rem; }
+    .spec-item span { font-size: 0.88rem; color: var(--beige-sand); }
+
+    /* OFERTA Z KARUZELAMI ZDJĘĆ */
+    #oferta { background-color: var(--beige-light); }
+    .offer-filters { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2.2rem; }
+    .filter-btn {
+      padding: 0.55rem 1.25rem;
+      border-radius: 4px;
+      border: 1px solid var(--brown-oak);
+      background: transparent;
+      color: var(--brown-dark);
+      font-weight: 500;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--green-forest); color: var(--beige-light); border-color: var(--green-forest); }
+
+    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1.85rem; }
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--beige-sand);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(43, 31, 22, 0.1); }
+
+    /* SUWAK ZDJĘĆ ZE STRZAŁKAMI W KARCIE PRODUKTU */
+    .product-carousel {
+      position: relative;
+      aspect-ratio: 16 / 11;
+      background: var(--brown-dark);
+      overflow: hidden;
+    }
+    .product-carousel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.35s ease;
+    }
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(19, 34, 27, 0.85);
+      border: 1px solid rgba(223, 195, 140, 0.55);
+      color: var(--brass-light);
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      z-index: 3;
+      transition: all 0.2s;
+    }
+    .carousel-arrow:hover { background: var(--brass-base); color: var(--green-deep); }
+    .carousel-arrow.prev { left: 10px; }
+    .carousel-arrow.next { right: 10px; }
+
+    .carousel-caption-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 0.45rem 0.85rem;
+      background: linear-gradient(to top, rgba(19, 34, 27, 0.92), rgba(19, 34, 27, 0.55));
+      color: var(--beige-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      z-index: 2;
+    }
+    .carousel-dots { display: flex; gap: 5px; align-items: center; }
+    .carousel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(234, 225, 210, 0.4);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+    .carousel-dot.active { background: var(--brass-light); transform: scale(1.25); }
+
+    .product-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(19, 34, 27, 0.9);
+      color: var(--brass-light);
+      border: 1px solid rgba(223, 195, 140, 0.4);
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      z-index: 2;
+    }
+    .product-body { padding: 1.35rem; flex: 1; display: flex; flex-direction: column; }
+    .product-body h3 { font-size: 1.45rem; color: var(--brown-dark); margin-bottom: 0.45rem; }
+    .product-body p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem; flex: 1; }
+    .product-marking {
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--beige-warm);
+      font-size: 0.8rem;
+      color: var(--green-forest);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    /* KONTAKT */
+    #kontakt { background: linear-gradient(180deg, var(--beige-warm) 0%, var(--beige-sand) 100%); border-top: 1px solid var(--beige-sand); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .contact-card { background: var(--beige-light); padding: 2rem; border-radius: 8px; border: 1px solid var(--beige-sand); }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--brown-dark); margin-bottom: 0.3rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--beige-sand);
+      border-radius: 4px;
+      background: var(--white);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    /* =====================================================================
+       PODSTRONA: REJESTR AUTENTYCZNOŚCI I WERYFIKACJA QR
+       ===================================================================== */
+    .registry-page { padding: 7rem 6% 5rem; min-height: 100vh; background: var(--beige-light); }
+    .registry-banner {
+      background: linear-gradient(135deg, var(--green-deep), var(--green-forest));
+      color: var(--beige-light);
+      padding: 2.2rem 2.5rem;
+      border-radius: 10px;
+      border: 1px solid rgba(181,148,91,0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .registry-layout { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 2.5rem; align-items: start; }
+    .reg-panel {
+      background: var(--white);
+      border: 1px solid var(--beige-sand);
+      border-radius: 8px;
+      padding: 1.8rem;
+      box-shadow: 0 8px 24px rgba(35, 31, 28, 0.05);
+    }
+    .reg-panel h3 { font-size: 1.65rem; color: var(--brown-dark); margin-bottom: 0.5rem; }
+
+    .verify-input-row { display: flex; gap: 0.75rem; margin: 1.2rem 0; }
+    .verify-input-row input {
+      flex: 1;
+      padding: 0.85rem 1rem;
+      border: 1.5px solid var(--brown-oak);
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .sample-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
+    .sample-chip {
+      background: var(--beige-warm);
+      border: 1px solid var(--beige-sand);
+      padding: 0.35rem 0.7rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-family: 'JetBrains Mono', monospace;
+      cursor: pointer;
+      color: var(--brown-dark);
+      transition: all 0.2s;
+    }
+    .sample-chip:hover { background: var(--green-forest); color: var(--beige-light); }
+
+    .result-card {
+      margin-top: 1.3rem;
+      padding: 1.4rem;
+      border-radius: 6px;
+      border-left: 5px solid var(--status-ok);
+      background: #F1F8F5;
+      display: none;
+    }
+    .result-card.visible { display: block; }
+    .result-card.warn { border-left-color: var(--status-warn); background: #FFFBEB; }
+    .result-card.err { border-left-color: var(--status-err); background: #FEF2F2; }
+
+    .result-meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(0,0,0,0.08); font-size: 0.88rem; }
+
+    .activation-box {
+      margin-top: 1.3rem;
+      padding: 1.2rem;
+      background: var(--beige-light);
+      border: 1px dashed var(--brown-oak);
+      border-radius: 6px;
+    }
+
+    /* WIZUALIZACJA TABLICZKI WARIANT B + REWERS C */
+    .plaque-visualizer {
+      background: var(--green-deep);
+      padding: 1.8rem;
+      border-radius: 8px;
+      color: var(--beige-light);
+      margin-bottom: 1.5rem;
+    }
+    .plaque-side-toggle { display: flex; gap: 0.5rem; margin-bottom: 1.2rem; }
+    .side-btn {
+      padding: 0.4rem 0.9rem;
+      border-radius: 4px;
+      border: 1px solid rgba(223,195,140,0.4);
+      background: transparent;
+      color: var(--beige-warm);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .side-btn.active { background: var(--brass-base); color: var(--green-deep); font-weight: 600; }
+
+    .brass-150x30 {
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 5 / 1;
+      margin: 0 auto;
+      padding: 0.65rem 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .plaque-b-num {
+      padding-right: 1rem;
+      border-right: 1.5px solid rgba(36, 26, 14, 0.55);
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .plaque-b-brand { flex: 1; text-align: center; padding-left: 0.8rem; }
+
+    .rosette-preview {
+      background: linear-gradient(135deg, #8B633E, #6E4B2C);
+      border: 2px solid #4A311B;
+      border-radius: 6px;
+      padding: 1.2rem;
+      max-width: 340px;
+      aspect-ratio: 4 / 3;
+      margin: 1rem auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 8px rgba(25,14,6,0.65);
+    }
+
+    footer {
+      background: var(--green-deep);
+      color: var(--beige-sand);
+      padding: 2.5rem 6%;
+      border-top: 1px solid rgba(181,148,91,0.3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero, .about-grid, .contact-grid, .registry-layout { grid-template-columns: 1fr; }
+      header { padding: 0.7rem 4%; }
+      nav { gap: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAWIGACJA -->
+  <header>
+    <a href="#home" class="patina-brass-plate nav-plaque" onclick="switchView('main')">
+      <span class="rivet tl"></span><span class="rivet tr"></span>
+      <span class="rivet bl"></span><span class="rivet br"></span>
+      <div class="nav-plaque-title">ALDERBROOK LIVING</div>
+      <div class="nav-plaque-sub"><span class="line"></span>by Core Vectus<span class="line"></span></div>
+    </a>
+
+    <nav>
+      <a href="#home" onclick="switchView('main')">Home</a>
+      <a href="#o-nas" onclick="switchView('main')">O nas</a>
+      <a href="#oferta" onclick="switchView('main')">Oferta</a>
+      <a href="#kontakt" onclick="switchView('main')">Kontakt</a>
+      <button type="button" class="nav-tab nav-registry-btn" id="btn-registry-view" onclick="switchView('registry')">
+        <span>⛨</span> Weryfikacja / Rejestr QR
+      </button>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       WIDOK GŁÓWNY (ONE-PAGE)
+       ===================================================================== -->
+  <main id="view-main" class="view-section active">
+
+    <!-- 1. HOME -->
+    <section id="home" class="hero">
+      <div>
+        <div class="hero-badge">Core Vectus Sp. z o.o. · Rzemiosło Ogrodowe</div>
+
+        <!-- LOGO NA PATYNOWANYM MOSIĄDZU -->
+        <div class="patina-brass-plate hero-plaque-showcase" aria-label="Logo Alderbrook Living by Core Vectus na mosiądzu patynowanym">
+          <span class="rivet tl"></span><span class="rivet tr"></span>
+          <span class="rivet bl"></span><span class="rivet br"></span>
+          <svg viewBox="0 0 640 245" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M165 92 L225 36 L272 78 L318 28 L372 82 L415 48 L475 92" stroke="#1E160C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M225 36 L242 58 L228 64 L215 54 Z" fill="#1E160C" opacity="0.75"/>
+            <path d="M318 28 L336 53 L319 60 L305 49 Z" fill="#1E160C" opacity="0.75"/>
+            <path d="M320 112 L320 76 M320 92 L296 74 M320 88 L345 71" stroke="#1E160C" stroke-width="4.2" stroke-linecap="round"/>
+            <ellipse cx="320" cy="67" rx="54" ry="13" fill="#1E160C"/>
+            <ellipse cx="286" cy="73" rx="30" ry="9" fill="#1E160C"/>
+            <ellipse cx="354" cy="73" rx="30" ry="9" fill="#1E160C"/>
+            <path d="M125 113 Q320 105 515 113" stroke="#1E160C" stroke-width="3" stroke-linecap="round"/>
+            <path d="M210 112 L205 101 M216 112 L218 99 M424 112 L421 100 M431 112 L436 102" stroke="#1E160C" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="182" cy="110" rx="9" ry="4.5" fill="#1E160C"/>
+            <ellipse cx="458" cy="110" rx="10" ry="4.5" fill="#1E160C"/>
+            <text x="320" y="164" text-anchor="middle" fill="#1A1209" font-family="'Cormorant Garamond', Georgia, serif" font-size="47" font-weight="700" letter-spacing="4">ALDERBROOK LIVING</text>
+            <line x1="115" y1="194" x2="215" y2="194" stroke="#1E160C" stroke-width="2.4"/>
+            <text x="320" y="200" text-anchor="middle" fill="#1E160C" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="600" letter-spacing="4.5">BY CORE VECTUS</text>
+            <line x1="425" y1="194" x2="525" y2="194" stroke="#1E160C" stroke-width="2.4"/>
+          </svg>
+        </div>
+
+        <h1>Architektura ogrodowa z litego drewna, sygnowana numerowanym mosiądzem.</h1>
+        <p>
+          Projektujemy i wykonujemy całoroczne sauny ogrodowe oraz autorską galanterię drewnianą — donice, lampy i zabudowy. Każdy egzemplarz powstaje na zamówienie i otrzymuje indywidualny numer seryjny w rejestrze Alderbrook Edition.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#oferta" class="btn-primary">Przeglądaj katalog</a>
+          <button type="button" class="btn-secondary" onclick="switchView('registry')">Sprawdź numer tabliczki QR</button>
+        </div>
+      </div>
+
+      <!-- GŁÓWNY OBRAZEK ZMIENIAJĄCY SIĘ CO 2 MINUTY (KATALOGI SAUNY I GALANTERIA) -->
+      <div>
+        <div class="hero-gallery-frame">
+          <img id="hero-rotating-img" src="" alt="Alderbrook Living realizacja" />
+          <div class="hero-gallery-overlay">
+            <div class="gallery-meta">
+              <div>
+                <div class="gallery-cat" id="hero-img-cat">Katalog: sauny</div>
+                <div class="gallery-title" id="hero-img-title">Sauna ogrodowa z panoramicznym przeszkleniem</div>
+                <div class="gallery-file mono" id="hero-img-file">Plik: sauny/sauna-01.jpg</div>
+              </div>
+              <div class="gallery-controls">
+                <span class="timer-pill mono" id="hero-timer-display" title="Automatyczna zmiana kadru z katalogów sauny i galanteria co 2 minuty">Następne za 02:00</span>
+                <button type="button" class="gallery-nav-btn" onclick="stepHeroSlide(-1)" title="Poprzednie zdjęcie">‹</button>
+                <button type="button" class="gallery-nav-btn" onclick="stepHeroSlide(1)" title="Następne zdjęcie">›</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. O NAS -->
+    <section id="o-nas" class="content-section">
+      <div class="section-header">
+        <div class="section-eyebrow">O marce · Alderbrook Living by Core Vectus</div>
+        <h2>Szlachetne drewno, rzemieślnicza konstrukcja i trwały znak autentyczności.</h2>
+        <p>
+          Łączymy naturalną estetykę drewna konstrukcyjnego ze stonowaną paletą leśnej zieleni, piaskowego beżu i patynowanego mosiądzu. Produkujemy wyłącznie pod konkretne zamówienie — bez masowej produkcji magazynowej.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div>
+          <p style="margin-bottom: 1rem; color: var(--text-main);">
+            Każdy obiekt wychodzący z pracowni <strong>Core Vectus Sp. z o.o.</strong> przechodzi pełną kontrolę stolarską i otrzymuje trwałe oznaczenie marki dostosowane do warunków pracy materiału.
+          </p>
+          <div class="pillars-grid">
+            <div class="pillar-card">
+              <h4>Produkcja na zamówienie</h4>
+              <p>Numer seryjny nadawany jest dopiero w chwili realizacji zlecenia w systemie produkcyjnym.</p>
+            </div>
+            <div class="pillar-card">
+              <h4>Odporność na warunki</h4>
+              <p>W dębie i drewnie zewnętrznym stosujemy wyłącznie mosiądz — zero zwykłej stali i zacieków z garbników.</p>
+            </div>
+            <div class="pillar-card">
+              <h4>Kolekcjonerski detal</h4>
+              <p>Tabliczka z patynowanego mosiądzu jest integralną częścią produktu i jego paszportem w rejestrze.</p>
+            </div>
+            <div class="pillar-card">
+              <h4>Ochrona prawna wzoru</h4>
+              <p>Znak słowno-graficzny Alderbrook Living oraz wzór tabliczki projektowane pod rejestrację EUIPO.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="craft-spec-box">
+          <h3>Standard Znakowania Produktów</h3>
+          <div class="spec-item">
+            <strong>A) Rozeta drewniana na sauny (20 × 15 cm, proporcja 4:3)</strong>
+            <span>Frezowany relief wklęsły (min. 1 mm grubości linii) z pełnym znakiem gór, drzewa akacji i ramką — odporny na wysoką temperaturę i wilgoć wewnątrz sauny.</span>
+          </div>
+          <div class="spec-item">
+            <strong>B) Tabliczka z patynowanego mosiądzu (150 × 30 × 3 mm)</strong>
+            <span>Grawer laserowy z fazowanymi krawędziami i 4 mosiężnymi nitami. Na froncie numer seryjny (Wariant B), na rewersie kod QR i seria Alderbrook Edition (Wariant C).</span>
+          </div>
+          <div class="spec-item">
+            <strong>C) Precyzyjny montaż na galanterii</strong>
+            <span>Na donicach mocowana na pionowej ścianie; na lampach ogrodowych symetrycznie w połowie wysokości belki, dokładnie 20 mm od krawędzi.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OFERTA (Z PRZESUWANYMI STRZAŁKAMI GALERIAMI Z KATALOGÓW SAUNY I GALANTERIA) -->
+    <section id="oferta" class="content-section">
+      <div class="section-header">
+        <div class="section-eyebrow">Katalog Produktów · Sauny & Galanteria</div>
+        <h2>Przegląd realizowanych konstrukcji</h2>
+        <p>Przewijaj ujęcia każdego produktu za pomocą strzałek. Zestawienie obejmuje pozycje z katalogów <strong>sauny</strong> oraz <strong>galanteria</strong>.</p>
+      </div>
+
+      <div class="offer-filters">
+        <button type="button" class="filter-btn active" onclick="filterCatalog('all', this)">Wszystkie (6)</button>
+        <button type="button" class="filter-btn" onclick="filterCatalog('sauny', this)">Katalog: Sauny (3)</button>
+        <button type="button" class="filter-btn" onclick="filterCatalog('galanteria', this)">Katalog: Galanteria ogrodowa (3)</button>
+      </div>
+
+      <div class="catalog-grid" id="catalog-grid">
+        <!-- Generowane dynamicznie z tablicy PRODUCTS -->
+      </div>
+    </section>
+
+    <!-- 4. KONTAKT -->
+    <section id="kontakt" class="content-section">
+      <div class="section-header">
+        <div class="section-eyebrow">Kontakt & Zamówienia Indywidualne</div>
+        <h2>Zamów wycenę sauny lub galanterii ogrodowej</h2>
+        <p>Każde zamówienie rejestrujemy pod indywidualnym numerem seryjnym przed skierowaniem projektu na produkcję.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3 style="font-size: 1.7rem; color: var(--brown-dark); margin-bottom: 1rem;">Core Vectus Sp. z o.o.</h3>
+          <p style="color: var(--text-muted); margin-bottom: 1.2rem;">
+            Marka: <strong>Alderbrook Living by Core Vectus</strong><br>
+            Dział Architektury Ogrodowej i Produkcji Małoseryjnej
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 0.7rem; font-size: 0.94rem;">
+            <div><strong>E-mail:</strong> kontakt@alderbrook.pl</div>
+            <div><strong>Rejestr autentyczności:</strong> alderbrook.pl/rejestr</div>
+            <div><strong>Realizacja:</strong> Wyłącznie na indywidualne zamówienie (numeracja 0001–9999)</div>
+          </div>
+          <div style="margin-top: 1.8rem; padding: 1rem; background: var(--beige-warm); border-radius: 6px; font-size: 0.86rem;">
+            Posiadasz już wyrób Alderbrook Living z mosiężną tabliczką?
+            <a href="#rejestr" onclick="switchView('registry'); return false;" style="color: var(--green-forest); font-weight: 600;">Przejdź do weryfikacji QR →</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <form class="contact-form" onsubmit="handleContactSubmit(event)">
+            <div class="form-group">
+              <label for="c-name">Imię i nazwisko / Firma</label>
+              <input type="text" id="c-name" required placeholder="Jan Kowalski" />
+            </div>
+            <div class="form-group">
+              <label for="c-email">Adres e-mail</label>
+              <input type="email" id="c-email" required placeholder="jan@domena.pl" />
+            </div>
+            <div class="form-group">
+              <label for="c-cat">Kategoria produktu</label>
+              <select id="c-cat">
+                <option value="sauna">Sauna ogrodowa (z rozetą drewnianą CNC)</option>
+                <option value="donice">Donice drewniane (z tabliczką mosiężną)</option>
+                <option value="lampy">Lampy ogrodowe z drewna (z tabliczką mosiężną)</option>
+                <option value="kompleks">Kompleksowa zabudowa ogrodu</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="c-msg">Wymiary / uwagi do zamówienia</label>
+              <textarea id="c-msg" rows="3" placeholder="Opisz preferowany wymiar, gatunek drewna lub wykończenie..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Wyślij zapytanie ofertowe</button>
+            <div id="contact-feedback" style="font-size: 0.88rem; color: var(--status-ok); font-weight: 600; display: none;"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       PODSTRONA: REJESTR AUTENTYCZNOŚCI I WERYFIKACJA QR
+       ===================================================================== -->
+  <section id="view-registry" class="view-section registry-page">
+    <div class="registry-banner">
+      <div>
+        <div style="font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass-light);">Alderbrook Edition · Paszport Produktu</div>
+        <h1 style="font-size: clamp(1.9rem, 3vw, 2.6rem); margin: 0.25rem 0;">Rejestr Autentyczności i Weryfikacja Tabliczki QR</h1>
+        <p style="color: var(--beige-sand); font-size: 0.94rem; max-width: 680px;">
+          Zeskanuj kod QR z rewersu mosiężnej tabliczki lub wpisz ręcznie numer seryjny wraz z kodem weryfikacyjnym (np. <span class="mono">0127-K7M4</span>), aby sprawdzić pochodzenie produktu i aktywować certyfikat pierwszego właściciela.
+        </p>
+      </div>
+      <button type="button" class="btn-secondary" onclick="switchView('main')">← Powrót na stronę główną</button>
+    </div>
+
+    <div class="registry-layout">
+      <!-- LEWA KOLUMNA: WERYFIKACJA I AKTYWACJA -->
+      <div class="reg-panel">
+        <h3>Sprawdź kod z rewersu tabliczki</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">
+          Adres w kodzie QR: <span class="mono">alderbrook.pl/0127-K7M4</span> (bez znaków mylących O/0, I/1).
+        </p>
+
+        <div class="verify-input-row">
+          <input type="text" id="verify-code-input" placeholder="NP. 0127-K7M4" value="0127-K7M4" />
+          <button type="button" class="btn-primary" onclick="verifyPlateCode()">Weryfikuj</button>
+        </div>
+
+        <div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.45rem;">Przykładowe scenariusze z dokumentacji rejestru (kliknij, aby przetestować):</div>
+        <div class="sample-chips">
+          <button type="button" class="sample-chip" onclick="runSample('0127-K7M4')">0127-K7M4 (Pierwszy skan · Donica)</button>
+          <button type="button" class="sample-chip" onclick="runSample('0084-M9P2')">0084-M9P2 (Lampa · Aktywowana)</button>
+          <button type="button" class="sample-chip" onclick="runSample('0215-R4X8')">0215-R4X8 (Alert · Wiele skanów)</button>
+          <button type="button" class="sample-chip" onclick="runSample('9999-XXXX')">9999-XXXX (Nieznany kod)</button>
+        </div>
+
+        <!-- WYNIK WERYFIKACJI -->
+        <div id="verify-result" class="result-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+            <strong id="res-status-title" style="font-size: 1.05rem;">Zweryfikowano oryginał Alderbrook Living</strong>
+            <span id="res-badge" class="mono" style="font-size: 0.78rem; padding: 0.2rem 0.55rem; border-radius: 4px; background: rgba(0,0,0,0.08);">AKTYWNY</span>
+          </div>
+          <p id="res-status-desc" style="font-size: 0.9rem; margin-top: 0.45rem;"></p>
+
+          <div class="result-meta-grid" id="res-meta-grid"></div>
+
+          <!-- AKTYWACJA KODEM Z CERTYFIKATU -->
+          <div class="activation-box" id="activation-box">
+            <strong style="font-size: 0.9rem; color: var(--brown-dark); display: block; margin-bottom: 0.3rem;">
+              🔒 Aktywacja pierwszego właściciela (kod z pudełka / certyfikatu)
+            </strong>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.7rem;">
+              Kod aktywacyjny znajduje się wyłącznie na papierowym certyfikacie w opakowaniu (brak go na tabliczce). Jednorazowa aktywacja blokuje możliwość przypisania kopii. Przykładowy kod dla Nº 0127: <span class="mono">CERT-8842-ALDER</span>.
+            </p>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <input type="text" id="cert-code-input" placeholder="Wpisz kod z certyfikatu" style="flex: 1; min-width: 170px; padding: 0.55rem 0.75rem; border: 1px solid var(--beige-sand); border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.86rem;" />
+              <button type="button" class="btn-primary" style="padding: 0.55rem 1rem; font-size: 0.8rem;" onclick="activateOwner()">Aktywuj certyfikat</button>
+            </div>
+            <div id="activation-msg" style="font-size: 0.82rem; margin-top: 0.5rem; font-weight: 600;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRAWA KOLUMNA: WIZUALIZACJA TABLICZKI B+C ORAZ ROZETY CNC -->
+      <div>
+        <div class="plaque-visualizer">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+            <span style="font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass-light);">Specyfikacja Tabliczki 150 × 30 mm</span>
+            <span class="mono" style="font-size: 0.78rem; color: var(--beige-sand);">Mosiądz 3 mm · Patyna</span>
+          </div>
+
+          <div class="plaque-side-toggle">
+            <button type="button" class="side-btn active" id="btn-side-front" onclick="togglePlaqueSide('front')">Front (Wariant B · Numer)</button>
+            <button type="button" class="side-btn" id="btn-side-back" onclick="togglePlaqueSide('back')">Rewers (Wariant C · QR + Seria)</button>
+          </div>
+
+          <!-- FRONT WARIANT B -->
+          <div id="plaque-front-view" class="patina-brass-plate brass-150x30">
+            <span class="rivet tl"></span><span class="rivet tr"></span>
+            <span class="rivet bl"></span><span class="rivet br"></span>
+            <div class="plaque-b-num">
+              <div style="font-size: 0.65rem; letter-spacing: 0.12em;">Nº</div>
+              <div id="vis-front-num" style="font-size: 1.25rem; font-weight: 700;">0127</div>
+            </div>
+            <div class="plaque-b-brand">
+              <div style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.35rem; letter-spacing: 0.08em; line-height: 1.1;">ALDERBROOK LIVING</div>
+              <div style="font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600; margin-top: 3px;">— BY CORE VECTUS —</div>
+            </div>
+          </div>
+
+          <!-- REWERS WARIANT C -->
+          <div id="plaque-back-view" class="patina-brass-plate brass-150x30" style="display: none;">
+            <span class="rivet tl"></span><span class="rivet tr"></span>
+            <span class="rivet bl"></span><span class="rivet br"></span>
+            <div style="display: flex; align-items: center; gap: 0.9rem;">
+              <div id="plaque-qr-target" style="background: #F5E6C4; padding: 3px; border-radius: 2px; width: 54px; height: 54px; display: grid; place-items: center;"></div>
+              <div style="text-align: left;">
+                <div id="vis-back-num" class="mono" style="font-size: 0.85rem; font-weight: 700;">Nº 0127 / 1000 · 0127-K7M4</div>
+                <div style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 0.95rem;">Alderbrook Edition · 2026</div>
+                <div style="font-size: 0.65rem; opacity: 0.85;">Core Vectus Sp. z o.o. · alderbrook.pl</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROZETA DREWNIANA NA SAUNY -->
+        <div class="reg-panel">
+          <h4 style="font-size: 1.3rem; color: var(--brown-dark);">Rozeta Drewniana na Sauny (20 × 15 cm · 4:3)</h4>
+          <p style="font-size: 0.86rem; color: var(--text-muted); margin-top: 0.3rem;">
+            Frezowany relief wklęsły (linie min. 1 mm) z pełnym znakiem gór i akacji — stosowany na ścianach saun z katalogu <em>sauny</em>.
+          </p>
+          <div class="rosette-preview">
+            <svg viewBox="0 0 320 220" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="8" width="304" height="204" rx="6" stroke="#3B2512" stroke-width="3"/>
+              <rect x="16" y="16" width="288" height="188" rx="3" stroke="#3B2512" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <path d="M65 102 L112 52 L146 86 L176 46 L212 90 L238 64 L265 102" stroke="#3B2512" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M160 116 L160 85 M160 98 L142 84 M160 95 L178 82" stroke="#3B2512" stroke-width="3.5" stroke-linecap="round"/>
+              <ellipse cx="160" cy="78" rx="38" ry="10" fill="#3B2512"/>
+              <path d="M55 117 Q160 110 265 117" stroke="#3B2512" stroke-width="2.5" stroke-linecap="round"/>
+              <text x="160" y="156" text-anchor="middle" fill="#321F0E" font-family="'Cormorant Garamond', serif" font-size="25" font-weight="700" letter-spacing="2">ALDERBROOK LIVING</text>
+              <text x="160" y="180" text-anchor="middle" fill="#321F0E" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="600" letter-spacing="3">— BY CORE VECTUS —</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <strong>ALDERBROOK LIVING</strong> by Core Vectus · Core Vectus Sp. z o.o.
+    </div>
+    <div>
+      Architektura ogrodowa · Katalogi: <em>sauny</em> & <em>galanteria</em> · Rejestr QR
+    </div>
+  </footer>
+
+  <script>
+    /* =====================================================================
+       1. KATALOGI SAUNY I GALANTERIA (STRUKTURA FOLDERÓW + SORTOWANIE)
+       Po wgraniu plików na serwer obok index.html, utwórz podfoldery:
+       ./sauny/       (np. 01.jpg, 02.jpg, 03.jpg...)
+       ./galanteria/  (np. 01.jpg, 02.jpg, 03.jpg...)
+       ===================================================================== */
+    const PRODUCTS = [
+      {
+        id: 'sauna-panorama',
+        category: 'sauny',
+        categoryLabel: 'Katalog: sauny',
+        title: 'Sauna Ogrodowa Panorama',
+        description: 'Całoroczna sauna szkieletowa z litego drewna świerkowego i modrzewiowego z dużym przeszkleniem frontowym oraz zadaszonym przedsionkiem.',
+        marking: 'Rozeta drewniana CNC 20 × 15 cm',
+        slides: [
+          {
+            file: 'sauny/01-sauna-panorama-front.jpg',
+            fallback: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1000&q=80',
+            caption: 'Widok frontowy · Przeszklenie panoramiczne'
+          },
+          {
+            file: 'sauny/02-sauna-panorama-wnetrze.jpg',
+            fallback: 'https://images.unsplash.com/photo-1515362778563-6a8d0e44bc0b?auto=format&fit=crop&w=1000&q=80',
+            caption: 'Wnętrze sauny · Ławy z drewna lipowego'
+          },
+          {
+            file: 'sauny/03-sauna-panorama-detal.jpg',
+            fallback: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=80',
+            caption: 'Detal konstrukcji i strefa relaksu'
+          }
+        ]
+      },
+      {
+        id: 'sauna-modern',
+        category: 'sauny',
+        categoryLabel: 'Katalog: sauny',
+        title: 'Sauna Modułowa Modern Cube',
+        description: 'Nowoczesna bryła o płaskim dachu z poziomą elewacją drewnianą, izolacją całoroczną i ukrytym systemem wentylacji.',
+        marking: 'Rozeta drewniana CNC 20 × 15 cm',
+        slides: [
+          {
+            file: 'sauny/04-sauna-modern-bryla.jpg',
+            fallback: 'https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=1000&q=80',
+            caption: 'Elewacja zewnętrzna · Drewno szczotkowane'
+          },
+          {
+            file: 'sauny/05-sauna-modern-piec.jpg',
+            fallback: 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1000&q=80',
+            caption: 'Strefa pieca i oświetlenie pośrednie'
+          }
+        ]
+      },
+      {
+        id: 'sauna-taras',
+        category: 'sauny',
+        categoryLabel: 'Katalog: sauny',
+        title: 'Sauna Ogrodowa z Tarasem i Balia',
+        description: 'Kompleksowa zabudowa ogrodowa łącząca saunę suchą z zadaszonym tarasem wypoczynkowym oraz strefą schładzania.',
+        marking: 'Rozeta CNC + Tabliczka mosiężna',
+        slides: [
+          {
+            file: 'sauny/06-sauna-taras-ogrod.jpg',
+            fallback: 'https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=1000&q=80',
+            caption: 'Zabudowa w otoczeniu zieleni ogrodowej'
+          },
+          {
+            file: 'sauny/07-sauna-taras-wieczor.jpg',
+            fallback: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80',
+            caption: 'Iluminacja wieczorna konstrukcji'
+          }
+        ]
+      },
+      {
+        id: 'galanteria-donice',
+        category: 'galanteria',
+        categoryLabel: 'Katalog: galanteria',
+        title: 'Donice Dębowe i Modrzewiowe',
+        description: 'Masywne donice tarasowe z selekcjonowanego drewna z izolacją wewnętrzną i okuciami nierdzewnymi. Tabliczka montowana na pionowej ścianie.',
+        marking: 'Tabliczka mosiężna 150 × 30 mm',
+        slides: [
+          {
+            file: 'galanteria/01-donica-debowa-front.jpg',
+            fallback: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=80',
+            caption: 'Donica tarasowa · Wykończenie naturalny olej'
+          },
+          {
+            file: 'galanteria/02-donica-zestaw.jpg',
+            fallback: 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1000&q=80',
+            caption: 'Zestaw donic niskich i wysokich na taras'
+          },
+          {
+            file: 'galanteria/03-donica-detal.jpg',
+            fallback: 'https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&w=1000&q=80',
+            caption: 'Łączenia stolarskie i miejsce na tabliczkę'
+          }
+        ]
+      },
+      {
+        id: 'galanteria-lampy',
+        category: 'galanteria',
+        categoryLabel: 'Katalog: galanteria',
+        title: 'Lampy Ogrodowe z Litej Belki',
+        description: 'Słupki oświetleniowe z litego drewna o ciepłej barwie światła LED. Mosiężna tabliczka osadzona symetrycznie 20 mm od krawędzi belki.',
+        marking: 'Tabliczka mosiężna (20 mm od krawędzi)',
+        slides: [
+          {
+            file: 'galanteria/04-lampa-ogrodowa-belka.jpg',
+            fallback: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1000&q=80',
+            caption: 'Lampa słupkowa · Światło ciepłe 2700K'
+          },
+          {
+            file: 'galanteria/05-lampa-sciezka.jpg',
+            fallback: 'https://images.unsplash.com/photo-1513584684374-8bab748fbf90?auto=format&fit=crop&w=1000&q=80',
+            caption: 'Oświetlenie alejek i podjazdów ogrodowych'
+          }
+        ]
+      },
+      {
+        id: 'galanteria-lawki',
+        category: 'galanteria',
+        categoryLabel: 'Katalog: galanteria',
+        title: 'Ławki i Zabudowy Wypoczynkowe',
+        description: 'Siedziska ogrodowe oraz pergole z litego drewna projektowane pod wymiar tarasu lub strefy przy saunie.',
+        marking: 'Tabliczka mosiężna 150 × 30 mm',
+        slides: [
+          {
+            file: 'galanteria/06-lawka-ogrodowa.jpg',
+            fallback: 'https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=1000&q=80',
+            caption: 'Ławka ogrodowa z litego drewna'
+          },
+          {
+            file: 'galanteria/07-pergola-detal.jpg',
+            fallback: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80',
+            caption: 'Zabudowa drewniana strefy wypoczynku'
+          }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       2. GŁÓWNY OBRAZEK ZMIENIAJĄCY SIĘ CO 2 MINUTY (120 SEKUND)
+       ===================================================================== */
+    const HERO_SLIDES = PRODUCTS.flatMap(p =>
+      p.slides.map(s => ({
+        category: p.categoryLabel,
+        title: p.title,
+        file: s.file,
+        fallback: s.fallback
+      }))
+    );
+
+    let heroIndex = 0;
+    let secondsRemaining = 120; // 2 minuty
+
+    function renderHeroSlide() {
+      const slide = HERO_SLIDES[heroIndex];
+      const imgEl = document.getElementById('hero-rotating-img');
+      imgEl.style.opacity = '0.25';
+      setTimeout(() => {
+        imgEl.onerror = function () { this.onerror = null; this.src = slide.fallback; };
+        imgEl.src = slide.file;
+        document.getElementById('hero-img-cat').textContent = `${slide.category} (${heroIndex + 1}/${HERO_SLIDES.length})`;
+        document.getElementById('hero-img-title').textContent = slide.title;
+        document.getElementById('hero-img-file').textContent = `Ścieżka: ./${slide.file}`;
+        imgEl.style.opacity = '1';
+      }, 220);
+    }
+
+    function stepHeroSlide(dir) {
+      heroIndex = (heroIndex + dir + HERO_SLIDES.length) % HERO_SLIDES.length;
+      secondsRemaining = 120;
+      renderHeroSlide();
+      updateTimerLabel();
+    }
+
+    function updateTimerLabel() {
+      const m = String(Math.floor(secondsRemaining / 60)).padStart(2, '0');
+      const s = String(secondsRemaining % 60).padStart(2, '0');
+      document.getElementById('hero-timer-display').textContent = `Następne za ${m}:${s}`;
+    }
+
+    setInterval(() => {
+      secondsRemaining--;
+      if (secondsRemaining <= 0) {
+        stepHeroSlide(1);
+      } else {
+        updateTimerLabel();
+      }
+    }, 1000);
+
+    /* =====================================================================
+       3. RENDEROWANIE OFERTY Z PRZESUWANYMI STRZAŁKAMI ZDJĘCIAMI
+       ===================================================================== */
+    const productSlideState = {};
+    PRODUCTS.forEach(p => { productSlideState[p.id] = 0; });
+
+    function renderCatalog(filter = 'all') {
+      const grid = document.getElementById('catalog-grid');
+      const items = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
+
+      grid.innerHTML = items.map(p => {
+        const idx = productSlideState[p.id] || 0;
+        const currentSlide = p.slides[idx];
+        const dotsHtml = p.slides.map((_, i) =>
+          `<button type="button" class="carousel-dot ${i === idx ? 'active' : ''}" onclick="setProductSlide('${p.id}', ${i})" aria-label="Zdjęcie ${i + 1}"></button>`
+        ).join('');
+
+        return `
+          <article class="product-card" data-category="${p.category}">
+            <div class="product-carousel">
+              <span class="product-tag">${p.categoryLabel}</span>
+              <button type="button" class="carousel-arrow prev" onclick="moveProductSlide('${p.id}', -1)" title="Poprzednie ujęcie">‹</button>
+              <img id="img-${p.id}" src="${currentSlide.file}" onerror="this.onerror=null;this.src='${currentSlide.fallback}';" alt="${p.title}" />
+              <button type="button" class="carousel-arrow next" onclick="moveProductSlide('${p.id}', 1)" title="Następne ujęcie">›</button>
+              <div class="carousel-caption-bar">
+                <span id="cap-${p.id}">${currentSlide.caption}</span>
+                <div class="carousel-dots" id="dots-${p.id}">${dotsHtml}</div>
+              </div>
+            </div>
+            <div class="product-body">
+              <h3>${p.title}</h3>
+              <p>${p.description}</p>
+              <div class="product-marking">
+                <span>⛨ ${p.marking}</span>
+                <span class="mono" style="font-size: 0.75rem; color: var(--text-muted);">${idx + 1}/${p.slides.length}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function moveProductSlide(productId, delta) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      const total = product.slides.length;
+      productSlideState[productId] = (productSlideState[productId] + delta + total) % total;
+      updateSingleProductCard(product);
+    }
+
+    function setProductSlide(productId, index) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      productSlideState[productId] = index;
+      updateSingleProductCard(product);
+    }
+
+    function updateSingleProductCard(product) {
+      const idx = productSlideState[product.id];
+      const slide = product.slides[idx];
+      const img = document.getElementById(`img-${product.id}`);
+      const cap = document.getElementById(`cap-${product.id}`);
+      const dots = document.getElementById(`dots-${product.id}`);
+      if (img) {
+        img.onerror = function () { this.onerror = null; this.src = slide.fallback; };
+        img.src = slide.file;
+      }
+      if (cap) cap.textContent = slide.caption;
+      if (dots) {
+        dots.innerHTML = product.slides.map((_, i) =>
+          `<button type="button" class="carousel-dot ${i === idx ? 'active' : ''}" onclick="setProductSlide('${product.id}', ${i})" aria-label="Zdjęcie ${i + 1}"></button>`
+        ).join('');
+      }
+    }
+
+    function filterCatalog(category, btnEl) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      renderCatalog(category);
+    }
+
+    /* =====================================================================
+       4. PRZEŁĄCZANIE WIDOKU GŁÓWNEGO I PODSTRONY REJESTRU QR
+       ===================================================================== */
+    function switchView(viewName) {
+      const mainView = document.getElementById('view-main');
+      const regView = document.getElementById('view-registry');
+      const regBtn = document.getElementById('btn-registry-view');
+
+      if (viewName === 'registry') {
+        mainView.classList.remove('active');
+        regView.classList.add('active');
+        regBtn.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        generatePlaqueQR('0127-K7M4');
+      } else {
+        regView.classList.remove('active');
+        mainView.classList.add('active');
+        regBtn.classList.remove('active');
+      }
+    }
+
+    /* =====================================================================
+       5. BAZA REJESTRU QR I WERYFIKACJA AUTENTYCZNOŚCI
+       ===================================================================== */
+    const REGISTRY_DB = {
+      '0127-K7M4': {
+        number: '0127',
+        fullCode: '0127-K7M4',
+        series: 'Alderbrook Edition (0127 / 1000)',
+        productType: 'Donica dębowa wysoka 120 × 45 × 55 cm',
+        productionDate: '2026-11-18',
+        saleCity: 'Wrocław',
+        saleCountry: 'Polska',
+        status: 'first_scan',
+        scanCount: 1,
+        activatedBy: null,
+        certCode: 'CERT-8842-ALDER'
+      },
+      '0084-M9P2': {
+        number: '0084',
+        fullCode: '0084-M9P2',
+        series: 'Alderbrook Edition (0084 / 1000)',
+        productType: 'Lampa ogrodowa z litej belki dębowej 90 cm',
+        productionDate: '2026-10-04',
+        saleCity: 'Kitzingen',
+        saleCountry: 'Niemcy',
+        status: 'activated',
+        scanCount: 3,
+        activatedBy: 'Zarejestrowany właściciel (2026-10-12)',
+        certCode: 'CERT-3319-ALDER'
+      },
+      '0215-R4X8': {
+        number: '0215',
+        fullCode: '0215-R4X8',
+        series: 'Alderbrook Edition (0215 / 1000)',
+        productType: 'Ławka ogrodowa modrzewiowa 180 cm',
+        productionDate: '2026-09-22',
+        saleCity: 'Zgorzelec',
+        saleCountry: 'Polska',
+        status: 'warning_multi',
+        scanCount: 19,
+        activatedBy: 'Zarejestrowany właściciel (2026-09-29)',
+        certCode: 'CERT-5501-ALDER'
+      }
+    };
+
+    let currentVerifiedRecord = null;
+
+    function runSample(code) {
+      document.getElementById('verify-code-input').value = code;
+      verifyPlateCode();
+    }
+
+    function verifyPlateCode() {
+      const raw = document.getElementById('verify-code-input').value.trim().toUpperCase();
+      const card = document.getElementById('verify-result');
+      const title = document.getElementById('res-status-title');
+      const badge = document.getElementById('res-badge');
+      const desc = document.getElementById('res-status-desc');
+      const metaGrid = document.getElementById('res-meta-grid');
+      const actBox = document.getElementById('activation-box');
+      document.getElementById('activation-msg').textContent = '';
+
+      card.className = 'result-card visible';
+      const rec = REGISTRY_DB[raw];
+
+      if (!rec) {
+        currentVerifiedRecord = null;
+        card.classList.add('err');
+        title.textContent = 'Nieznany numer lub błędny kod weryfikacyjny';
+        badge.textContent = 'BRAK W REJESTRZE';
+        desc.textContent = `Kod "${raw || 'PUSTY'}" nie widnieje w rejestrze produkcyjnym Core Vectus Sp. z o.o. Sprawdź poprawność znaków na rewersie tabliczki lub skontaktuj się z działem weryfikacji w celu wykluczenia podróbki.`;
+        metaGrid.innerHTML = '';
+        actBox.style.display = 'none';
+        return;
+      }
+
+      currentVerifiedRecord = rec;
+      updatePlaqueVisualizerNumbers(rec);
+
+      if (rec.status === 'warning_multi') {
+        card.classList.add('warn');
+        title.textContent = 'Ostrzeżenie: Wykryto wiele skanów z różnych lokalizacji';
+        badge.textContent = `SKANY: ${rec.scanCount}`;
+        desc.textContent = 'Ten numer seryjny jest autentyczny, jednak odnotowano nietypową liczbę skanowań z odległych regionów. Jeśli kupujesz produkt z drugiej ręki, poproś sprzedającego o okazanie papierowego certyfikatu z pudełka.';
+      } else if (rec.activatedBy) {
+        title.textContent = 'Zweryfikowano oryginał · Certyfikat aktywowany';
+        badge.textContent = 'AKTYWOWANY';
+        desc.textContent = `Produkt potwierdzony w bazie Alderbrook Living. Status właściciela: ${rec.activatedBy}.`;
+      } else {
+        title.textContent = 'Zweryfikowano / Pierwszy skan oryginału';
+        badge.textContent = 'ZWERYFIKOWANO';
+        desc.textContent = 'Tabliczka odpowiada autentycznemu wyrobowi wyprodukowanemu na zamówienie przez Core Vectus Sp. z o.o. Możesz teraz przypisać certyfikat pierwszego właściciela.';
+      }
+
+      metaGrid.innerHTML = `
+        <div><strong>Numer seryjny:</strong> Nº ${rec.number}</div>
+        <div><strong>Seria:</strong> ${rec.series}</div>
+        <div><strong>Typ produktu:</strong> ${rec.productType}</div>
+        <div><strong>Data wykonania:</strong> ${rec.productionDate}</div>
+        <div><strong>Punkt sprzedaży:</strong> ${rec.saleCity}, ${rec.saleCountry}</div>
+        <div><strong>Liczba skanów:</strong> ${rec.scanCount}</div>
+      `;
+
+      if (rec.activatedBy) {
+        actBox.style.display = 'none';
+      } else {
+        actBox.style.display = 'block';
+      }
+    }
+
+    function activateOwner() {
+      if (!currentVerifiedRecord) return;
+      const entered = document.getElementById('cert-code-input').value.trim().toUpperCase();
+      const msgEl = document.getElementById('activation-msg');
+
+      if (entered === currentVerifiedRecord.certCode) {
+        const today = new Date().toISOString().slice(0, 10);
+        currentVerifiedRecord.activatedBy = `Pierwszy właściciel aktywowany dnia ${today}`;
+        currentVerifiedRecord.status = 'activated';
+        msgEl.style.color = 'var(--status-ok)';
+        msgEl.textContent = '✓ Certyfikat został trwale aktywowany i zablokowany przed ponownym użyciem.';
+        setTimeout(() => verifyPlateCode(), 900);
+      } else {
+        msgEl.style.color = 'var(--status-err)';
+        msgEl.textContent = `Nieprawidłowy kod z certyfikatu. Dla testu tabliczki Nº ${currentVerifiedRecord.number} użyj: ${currentVerifiedRecord.certCode}`;
+      }
+    }
+
+    function updatePlaqueVisualizerNumbers(rec) {
+      document.getElementById('vis-front-num').textContent = rec.number;
+      document.getElementById('vis-back-num').textContent = `Nº ${rec.number} / 1000 · ${rec.fullCode}`;
+      generatePlaqueQR(rec.fullCode);
+    }
+
+    function togglePlaqueSide(side) {
+      const front = document.getElementById('plaque-front-view');
+      const back = document.getElementById('plaque-back-view');
+      const btnF = document.getElementById('btn-side-front');
+      const btnB = document.getElementById('btn-side-back');
+
+      if (side === 'back') {
+        front.style.display = 'none';
+        back.style.display = 'flex';
+        btnB.classList.add('active');
+        btnF.classList.remove('active');
+      } else {
+        back.style.display = 'none';
+        front.style.display = 'flex';
+        btnF.classList.add('active');
+        btnB.classList.remove('active');
+      }
+    }
+
+    function generatePlaqueQR(code) {
+      const target = document.getElementById('plaque-qr-target');
+      if (!target || typeof QRCode === 'undefined') return;
+      target.innerHTML = '';
+      new QRCode(target, {
+        text: `https://alderbrook.pl/${code}`,
+        width: 48,
+        height: 48,
+        colorDark: '#1A1209',
+        colorLight: '#F5E6C4',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const fb = document.getElementById('contact-feedback');
+      fb.style.display = 'block';
+      fb.textContent = 'Dziękujemy. Zapytanie zostało zapisane — po akceptacji wyceny nadamy indywidualny numer seryjny zamówienia.';
+      e.target.reset();
+    }
+
+    // Inicjalizacja przy starcie strony
+    renderHeroSlide();
+    renderCatalog('all');
+    verifyPlateCode();
+  </script>
+</body>
+</html>
